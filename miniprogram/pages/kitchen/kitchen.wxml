@@ -1,0 +1,46 @@
+<view class="page">
+ <view class="hero"><view class="title">我的厨房</view></view>
+ <view wx:if="{{error}}" class="card">{{error}}<button bindtap="load">重试</button></view>
+ <block wx:elif="{{ready}}">
+  <view wx:if="{{editing}}" class="card">
+   <view class="h2">{{form.id?'编辑菜品':'添加一道菜'}}</view>
+   <input placeholder="菜名" value="{{form.name}}" data-field="name" maxlength="32" bindinput="input"/>
+   <view class="field-label">菜品分类</view>
+   <view class="category-options">
+    <button wx:for="{{categories}}" wx:key="*this" class="choice {{!customCategory && form.category===item?'chosen':''}}" data-name="{{item}}" bindtap="chooseCategory">{{item}}</button>
+    <button class="choice {{customCategory?'chosen':''}}" bindtap="chooseCategory">＋ 新分类</button>
+   </view>
+   <input wx:if="{{customCategory}}" focus="{{true}}" placeholder="输入新分类名称" value="{{form.category}}" data-field="category" maxlength="16" bindinput="input"/>
+   <image wx:if="{{form.image}}" class="preview" src="{{form.image}}" mode="aspectFill"/>
+   <button disabled="{{busy}}" bindtap="photo">{{form.image?'更换照片':'选择菜品照片'}}</button>
+   <view class="line">可以点这道菜<switch checked="{{form.available}}" bindchange="toggle" color="#a43523"/></view>
+   <view class="actions"><button disabled="{{busy}}" bindtap="close">取消</button><button class="primary" disabled="{{busy}}" bindtap="save">保存菜品</button></view>
+  </view>
+  <view wx:elif="{{importing}}" class="card">
+   <view class="h2">批量添加菜品</view>
+   <view class="muted">每行填「分类，菜名」，也可从表格复制分类和菜名两列。</view>
+   <button disabled="{{busy}}" bindtap="sampleImport">载入 100 道家常菜</button>
+   <textarea style="height:360rpx" disabled="{{busy}}" maxlength="-1" value="{{importText}}" bindinput="changeImport" placeholder="家常菜，番茄炒蛋"/>
+   <view wx:if="{{importError}}" class="caption">{{importError}}</view>
+   <view wx:else class="caption">待新增 {{pendingCount}} 道 · 跳过同名 {{skipCount}} 行</view>
+   <view wx:if="{{progress}}">{{progress}}</view>
+   <view class="actions"><button disabled="{{busy}}" bindtap="closeImport">返回</button><button class="primary" disabled="{{busy || !pendingCount || importError}}" bindtap="runImport">导入并上架</button></view>
+  </view>
+  <block wx:else>
+   <view class="actions"><button class="primary" bindtap="edit">添加菜品</button><button bindtap="openImport">批量添加</button><button bindtap="orders">查看订单</button></view>
+   <button bindtap="subscribe" disabled="{{busy}}">订阅下一单微信提醒</button>
+   <view class="h2">菜单</view>
+   <view wx:if="{{!dishes.length}}" class="empty">把你做过的第一道菜加进来吧。</view>
+   <view wx:for="{{dishes}}" wx:key="id" class="dish" data-id="{{item.id}}" bindtap="edit">
+    <image class="thumb" src="{{item.image || '/assets/bowl.jpg'}}" mode="aspectFill"/>
+    <view class="grow"><view class="caption">{{item.category}} · {{item.available?'可点':'暂不供应'}}</view><view class="name">{{item.name}}</view></view><text>编辑</text>
+   </view>
+   <view class="card"><view class="h2">家人</view>
+    <view wx:for="{{members}}" wx:key="_id" class="line"><text>{{item.name}}</text><button class="link" data-id="{{item._id}}" data-name="{{item.name}}" disabled="{{busy}}" bindtap="remove">移除</button></view>
+    <input placeholder="新成员称呼，如 妈妈" maxlength="16" value="{{name}}" bindinput="memberName"/>
+    <button bindtap="invite" disabled="{{busy}}">生成一次性邀请口令</button>
+    <view wx:if="{{code}}"><view class="caption">24 小时内有效，私发给这位家人</view><text user-select="{{true}}">{{code}}</text><button class="link" bindtap="copy">复制口令</button></view>
+   </view>
+  </block>
+ </block>
+</view>

@@ -1,0 +1,54 @@
+<view class="menu-page">
+  <block wx:if="{{!checkout}}">
+    <view class="cover">
+      <image class="cover-image" src="/assets/kitchen-cover.jpg" mode="aspectFill"/>
+      <view class="cover-shade"></view>
+      <view class="cover-title">今天想吃什么？</view>
+    </view>
+    <view wx:if="{{error}}" class="inset card"><text user-select="{{true}}">{{error}}</text><button bindtap="onShow">重新加载</button></view>
+    <view wx:elif="{{!ready}}" class="inset empty">正在打开家庭菜单…</view>
+    <view wx:elif="{{!member}}" class="inset card">
+      <view class="h2">加入家庭</view><view class="muted">输入家人发给你的一次性邀请口令。</view>
+      <input placeholder="邀请口令" maxlength="32" data-field="code" bindinput="input" value="{{code}}"/>
+      <button class="primary" bindtap="join" loading="{{busy}}">加入家庭</button>
+      <button class="link" bindtap="copyId">首次配置厨房？复制我的 OpenID</button>
+    </view>
+    <block wx:else>
+      <view class="menu-nav"><text class="nav-title">点菜</text><button bindtap="orders">我的点单</button><button wx:if="{{admin}}" bindtap="kitchen">厨房管理</button></view>
+      <view id="catalog" class="catalog">
+        <scroll-view class="rail" scroll-y>
+          <button class="rail-item {{!category?'active':''}}" bindtap="selectCategory">全部菜品</button>
+          <button wx:for="{{categories}}" wx:key="*this" class="rail-item {{category===item?'active':''}}" data-name="{{item}}" bindtap="selectCategory">{{item}}</button>
+        </scroll-view>
+        <view class="catalog-content">
+          <view class="section-cover"><image src="/assets/ingredients.jpg" mode="aspectFill"/><view class="section-label">{{category || '全部菜品'}}</view></view>
+          <view class="count">{{visible.length}} 道菜</view>
+          <view wx:if="{{!visible.length}}" class="empty">还没有上架的菜品。</view>
+          <view wx:for="{{visible}}" wx:key="id" class="menu-dish">
+            <image class="dish-photo" src="{{item.image || '/assets/bowl.jpg'}}" mode="aspectFill"/>
+            <view class="dish-detail"><view class="dish-name">{{item.name}}</view>
+              <view class="dish-meta"><text class="dish-category">{{item.category}}</text>
+                <view class="controls"><button wx:if="{{item.qty}}" aria-label="减少一份" data-id="{{item.id}}" data-step="-1" bindtap="quantity">−</button><text wx:if="{{item.qty}}">{{item.qty}}</text><button class="plus" aria-label="增加一份" disabled="{{item.qty >= 20}}" data-id="{{item.id}}" data-step="1" bindtap="quantity">＋</button></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="order-bar"><view class="bar-inner"><view>已选 <text class="total">{{total}}</text> 份</view><button class="primary" disabled="{{!total}}" bindtap="openCheckout">确认点菜</button></view></view>
+    </block>
+  </block>
+  <view wx:else class="page checkout">
+    <button class="back" bindtap="backToMenu" disabled="{{busy}}">‹ 继续选菜</button>
+    <view class="title">确认点单</view>
+    <view class="card"><view class="h2">已选菜品 · {{total}} 份</view>
+      <view class="line" wx:for="{{selectedDishes}}" wx:key="id"><text>{{item.name}}</text><text>× {{item.qty}}</text></view>
+    </view>
+    <view class="card"><view class="field-label">点单人</view><input placeholder="怎么称呼你？" maxlength="16" value="{{who}}" data-field="who" bindinput="input"/>
+      <view class="field-label">用餐时间</view>
+      <view class="actions"><picker mode="date" start="{{today}}" value="{{date}}" data-field="date" bindchange="input"><view class="pick">{{date}} ▾</view></picker>
+      <picker range="{{meals}}" value="{{mealIndex}}" bindchange="meal"><view class="pick">{{meal}} ▾</view></picker></view>
+      <view class="field-label">备注</view><textarea maxlength="120" placeholder="口味或忌口（选填）" value="{{note}}" data-field="note" bindinput="input"/>
+    </view>
+    <button class="primary" bindtap="submit" disabled="{{busy}}" loading="{{busy}}">提交点单</button>
+  </view>
+</view>

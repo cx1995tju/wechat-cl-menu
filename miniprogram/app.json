@@ -1,0 +1,11 @@
+{
+  "pages": ["pages/home/home", "pages/orders/orders", "pages/kitchen/kitchen"],
+  "lazyCodeLoading": "requiredComponents",
+  "window": {
+    "navigationBarTitleText": "CL的菜单",
+    "navigationBarBackgroundColor": "#fffaf3",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fffaf3"
+  },
+  "sitemapLocation": "sitemap.json"
+}

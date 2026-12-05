@@ -1,0 +1,22 @@
+page {background:#fffaf3;color:#352a24;font-family:-apple-system,"PingFang SC",sans-serif;font-size:30rpx}
+.page {max-width:740px;margin:auto;padding:24rpx 32rpx 96rpx}
+.hero {padding:30rpx 0 24rpx;border-bottom:2rpx solid #dac9b8;margin-bottom:26rpx}
+.title {font-size:56rpx;font-family:"Songti SC",serif;font-weight:700;letter-spacing:2rpx}
+.caption,.muted,.empty {color:#75675e}.caption {font-size:24rpx;margin:8rpx 0}.muted {margin:16rpx 0}
+.h2 {font-size:36rpx;font-weight:650;margin:12rpx 0 20rpx}.name {font-size:33rpx;font-weight:600}
+.actions,.line,.dish {display:flex;align-items:center;gap:16rpx}.actions {flex-wrap:wrap;margin:20rpx 0}
+.line {justify-content:space-between;padding:12rpx 0}.actions button,.line button {margin:0}
+button {font-size:28rpx;line-height:1.5;background:#f4e8d8;color:#663c29;padding:16rpx 24rpx;border-radius:14rpx;margin:12rpx 0}
+button::after {border:0}.primary {background:#a43523;color:#fff}
+.link {background:transparent;text-decoration:underline;padding:12rpx 0;color:#873622;font-size:26rpx}
+.card {background:#fffefb;border:1px solid #e7dacb;border-radius:20rpx;padding:25rpx;margin:24rpx 0}
+.dish {padding:22rpx 0;border-bottom:1px solid #eadfd3}.grow {flex:1;min-width:0;overflow-wrap:anywhere}
+.thumb {height:108rpx;width:120rpx;border-radius:12rpx;background:#eadfd3}
+.empty {padding:48rpx 0}
+input,textarea,.pick {background:#f6f0e8;border-radius:12rpx;padding:16rpx 20rpx;margin:16rpx 0}
+input {height:52rpx}textarea {width:100%;height:125rpx;box-sizing:border-box}
+.preview {width:100%;height:250rpx;border-radius:16rpx}.tag {color:#923621;font-size:24rpx}
+.field-label {font-size:26rpx;font-weight:600;margin-top:24rpx}
+.category-options {display:flex;flex-wrap:wrap;gap:12rpx;margin:16rpx 0 24rpx}
+.choice {font-size:26rpx;margin:0;background:#faf5ed;border:1px solid #e5d8ca;padding:10rpx 20rpx;border-radius:40rpx}
+.choice.chosen {color:#922f20;border-color:#aa4430;background:#fbe8dc}
